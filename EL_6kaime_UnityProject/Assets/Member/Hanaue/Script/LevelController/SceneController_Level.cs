@@ -43,6 +43,7 @@ public class SceneController_Level : MonoBehaviour
     [SerializeField] private FadeController _fadeController;
     public FadeController FadeController => _fadeController;
 
+    [SerializeField] private ResultColorData _resultColorData;
 
     // ----- Components -----
     public LevelScene_StateMachine StateMachine => _stateMachine;
@@ -75,6 +76,7 @@ public class SceneController_Level : MonoBehaviour
         _turnController = GetComponent<LevelScene_TurnController>();
 
         _stateMachine.Initialize(this);
+        _resultColorData.ResetMaterialColors();
 
         _stateMachine.ChangeState(new LevelScene_State_FadeIn(this));
     }

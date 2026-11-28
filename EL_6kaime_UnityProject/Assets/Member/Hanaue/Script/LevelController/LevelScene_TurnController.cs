@@ -44,6 +44,7 @@ public class LevelScene_TurnController : MonoBehaviour
     // timer
     [Header("GameDisplayiè“®QÆj")]
     [SerializeField] private GameDisplay _display;
+    [SerializeField] private OrderDisplay _orderDisplay;
 
     private TurnPhase _currentPhase = TurnPhase.Idle;
 
@@ -106,6 +107,8 @@ public class LevelScene_TurnController : MonoBehaviour
     {
         _currentPhase = TurnPhase.Active;
         _remainingTime = _turnDuration;
+
+        _orderDisplay.SetColor(_currentTurnCount -1);
 
         Debug.Log("[LevelScene] Turn Start : " + _currentTurnCount);
 

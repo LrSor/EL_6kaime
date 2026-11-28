@@ -57,6 +57,7 @@ public class Explaination_Controller : MonoBehaviour
         {
             // ƒV[ƒ“‘JˆÚ
             Debug.Log("[Debug] Go LevelScene!");
+            _fadeController.FadeOutWithChangeScene();
         }
     }
 

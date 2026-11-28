@@ -131,6 +131,7 @@ GameObject:
   - component: {fileID: 21337864}
   - component: {fileID: 21337863}
   - component: {fileID: 21337862}
+  - component: {fileID: 21337866}
   m_Layer: 5
   m_Name: Pallet_Canvas
   m_TagString: Untagged
@@ -221,6 +222,18 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!225 &21337866
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 21337861}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!1 &33434826
 GameObject:
   m_ObjectHideFlags: 0
@@ -691,8 +704,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -170, y: 40}
-  m_SizeDelta: {x: 70, y: 70}
+  m_AnchoredPosition: {x: -170, y: 25}
+  m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &218314138
 MonoBehaviour:
@@ -755,6 +768,7 @@ GameObject:
   - component: {fileID: 237012158}
   - component: {fileID: 237012157}
   - component: {fileID: 237012156}
+  - component: {fileID: 237012160}
   m_Layer: 0
   m_Name: SceneController_Level
   m_TagString: Untagged
@@ -775,7 +789,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelScene_TurnController
   _maxTurnCount: 5
-  _turnDuration: 5
+  _turnDuration: 20
   _intervalDuration: 0.1
   _preparationDuration: 1.2
   _onPreparationStart:
@@ -875,6 +889,7 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   _display: {fileID: 136312913}
+  _orderDisplay: {fileID: 2067649723}
 --- !u!114 &237012157
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -952,6 +967,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   _fadeController: {fileID: 1454300604}
+  _resultColorData: {fileID: 11400000, guid: 286064d6195b0904a8cae61ae7ed63d5, type: 2}
 --- !u!4 &237012159
 Transform:
   m_ObjectHideFlags: 0
@@ -967,6 +983,103 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!82 &237012160
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 237012155}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: 496494bb4bff5b746853959c16731a52, type: 3}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 1
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &251866018
 GameObject:
   m_ObjectHideFlags: 0
@@ -1515,6 +1628,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 14282173414161413, guid: 3600883609a84c2298fcf01cddcff25d, type: 3}
+      propertyPath: baseRate
+      value: 0.3
+      objectReference: {fileID: 0}
     - target: {fileID: 240993057746593803, guid: 3600883609a84c2298fcf01cddcff25d, type: 3}
       propertyPath: m_Name
       value: PaintMixerUI
@@ -1671,15 +1788,15 @@ RectTransform:
   m_GameObject: {fileID: 553456698}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 0.3, y: 0.3, z: 0.3}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 2067649722}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 514.048, y: 188.25}
+  m_AnchoredPosition: {x: 0, y: -27}
+  m_SizeDelta: {x: 2048, y: 750}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &553456700
 MonoBehaviour:
@@ -2041,6 +2158,7 @@ GameObject:
   - component: {fileID: 635403329}
   - component: {fileID: 635403328}
   - component: {fileID: 635403327}
+  - component: {fileID: 635403331}
   m_Layer: 5
   m_Name: ColoringPage_Canvas
   m_TagString: Untagged
@@ -2131,6 +2249,18 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!225 &635403331
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 635403326}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!1 &749632485
 GameObject:
   m_ObjectHideFlags: 0
@@ -2238,7 +2368,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &793759008
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2248,15 +2378,15 @@ RectTransform:
   m_GameObject: {fileID: 793759007}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 1.5, y: 1.5, z: 1.5}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 1250749414}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -412, y: 226}
-  m_SizeDelta: {x: 577, y: 346}
+  m_AnchoredPosition: {x: -412, y: 147}
+  m_SizeDelta: {x: 400, y: 225}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &793759009
 MonoBehaviour:
@@ -2296,7 +2426,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 74556f3b61781e44986a9f2c189b98a0, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 1d54f6e83b417d246be777724316dbd7, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2888,7 +3018,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 21300000, guid: 321b31a405a079d44a130a30c53cf639, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2919,6 +3049,7 @@ GameObject:
   - component: {fileID: 1250749412}
   - component: {fileID: 1250749411}
   - component: {fileID: 1250749410}
+  - component: {fileID: 1250749415}
   m_Layer: 5
   m_Name: Game_Canvas
   m_TagString: Untagged
@@ -3037,6 +3168,18 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!225 &1250749415
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1250749409}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!1 &1375092769
 GameObject:
   m_ObjectHideFlags: 0
@@ -3100,6 +3243,7 @@ MonoBehaviour:
   _fadeImage: {fileID: 942933703}
   _fadeInDuration: 1
   _fadeOutDuration: 1
+  _nextSceneName: Result_ver00
 --- !u!4 &1454300605
 Transform:
   m_ObjectHideFlags: 0
@@ -3270,6 +3414,17 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &1590933283 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 10756598049084495, guid: 3600883609a84c2298fcf01cddcff25d, type: 3}
+  m_PrefabInstance: {fileID: 486916177}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: afaa8fa6cf86f2f45a589e8c42600f19, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1636799531
 GameObject:
   m_ObjectHideFlags: 0
@@ -3297,15 +3452,15 @@ RectTransform:
   m_GameObject: {fileID: 1636799531}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.3, y: 0.3, z: 0.3}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 1225978807}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -413, y: -181}
-  m_SizeDelta: {x: 577, y: 346}
+  m_AnchoredPosition: {x: -413, y: -202}
+  m_SizeDelta: {x: 2048, y: 1449}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1636799533
 MonoBehaviour:
@@ -3327,7 +3482,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 74556f3b61781e44986a9f2c189b98a0, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 897f11164a93e2746a6dbdd70e043844, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -4290,7 +4445,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f56015cb22b1404d916f4cb5c7fdb5da, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OrderDisplay
+  _gameDisplay: {fileID: 136312913}
+  _paintMixer: {fileID: 1590933283}
   m_orderColor: {fileID: 218314138}
+  _colors:
+  - {r: 1, g: 0.89019614, b: 0.5686275, a: 1}
+  - {r: 0.7843138, g: 0.54901963, b: 0.054901965, a: 1}
+  - {r: 0.34509805, g: 0.33333334, b: 0.32941177, a: 1}
+  - {r: 1, g: 0.9803922, b: 0.9215687, a: 1}
+  - {r: 0.92549026, g: 0.20784315, b: 0.13333334, a: 1}
 --- !u!1 &2097940512
 GameObject:
   m_ObjectHideFlags: 0
