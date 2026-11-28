@@ -1653,6 +1653,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 758725631}
+  - component: {fileID: 2000000060}
   m_Layer: 5
   m_Name: Order2
   m_TagString: Untagged
@@ -2508,19 +2509,7 @@ MonoBehaviour:
   m_gameplayRoots: []
   m_onStarted:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 2000000050}
-        m_TargetAssemblyTypeName: TimManager, Assembly-CSharp
-        m_MethodName: StartTimer
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!114 &2000000020
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2827,10 +2816,13 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7346f6f510564c17bb62dc9f20c05e01, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TimManager
-  m_timerText: {fileID: 577691912}
-  m_initialTime: 0
-  m_useUnscaledTime: 0
+  m_EditorClassIdentifier: Assembly-CSharp::GameDisplay
+  m_timeText: {fileID: 577691912}
+  m_timeFormat: '00.00'
+  m_timeSuffix: s
+  m_saidoText: {fileID: 1059370711}
+  m_saidoFormat: '0.##'
+  m_saidoSuffix: '%'
 --- !u!1 &2009723875
 GameObject:
   m_ObjectHideFlags: 0
@@ -2907,6 +2899,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2009723875}
   m_CullTransparentMesh: 1
+--- !u!114 &2000000060
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 758725630}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f56015cb22b1404d916f4cb5c7fdb5da, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::OrderDisplay
+  m_orderColor: {fileID: 210333308}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
