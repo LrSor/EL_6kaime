@@ -12,6 +12,7 @@ using UnityEngine.UI;
 ///
 /// 【タイマー・進行担当の人へ】このコンポーネントが窓口です。
 ///   ForceRegister()        … 時間切れのときに呼ぶ。今の色を登録して、すり鉢を空にする
+///   TryForceRegister()     … 同じ。登録されたかどうかを bool で返す
 ///   SetInputEnabled(bool)  … ラウンドの合間など、操作させたくない間は false
 ///   onRegistered           … 色が登録されたら呼ばれる（引数は登録された色）
 ///   IsBusy                 … 混ぜる演出の途中なら true
@@ -72,10 +73,15 @@ public class PaintMixerView : MonoBehaviour
 
     /// <summary>
     /// 時間切れのときに呼ぶ。投入中・混ぜている途中でもすぐに打ち切って、今の色を登録する。
-    /// 登録されたら true（何も入っておらず「登録しない」設定なら false）。
     /// 登録後、すり鉢は空になる。
+    /// 戻り値なしなので、インスペクターのイベント欄（UnityEvent / ボタンの OnClick）からも選べる。
     /// </summary>
-    public bool ForceRegister()
+    public void ForceRegister() => TryForceRegister();
+
+    /// <summary>
+    /// ForceRegister と同じ。登録されたら true（何も入っておらず「登録しない」設定なら false）。
+    /// </summary>
+    public bool TryForceRegister()
     {
         if (!ResolveMixer()) return false;
         if (mixAnimator != null) mixAnimator.FinishImmediately();
