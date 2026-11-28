@@ -14,6 +14,7 @@ public class GameStartGate : MonoBehaviour
     private bool[] m_rootWasActive;
     private bool m_started;
     private readonly List<EventSystem> m_waitingEventSystems = new();
+    private readonly List<Camera> m_waitingCameras = new();
 
     private void Awake()
     {
@@ -23,6 +24,13 @@ public class GameStartGate : MonoBehaviour
         // タイトルのボタンに入力を届けるため、ゲーム側の入力だけを待機させる。
         foreach (GameObject sceneRoot in gameObject.scene.GetRootGameObjects())
         {
+            // タイトルの開始操作までは、先読みしたゲームのカメラで上書きしない。
+            foreach (Camera camera in sceneRoot.GetComponentsInChildren<Camera>(true))
+            {
+                if (!camera.enabled) continue;
+                m_waitingCameras.Add(camera);
+                camera.enabled = false;
+            }
             foreach (EventSystem system in sceneRoot.GetComponentsInChildren<EventSystem>(true))
             {
                 if (!system.enabled) continue;
@@ -51,10 +59,18 @@ public class GameStartGate : MonoBehaviour
         if (!SceneTransition.IsPreloading) BeginGame();
     }
 
+    // 描画だけを開始し、操作やゲーム処理は切り替え完了まで待つ。
+    public void ShowPreview()
+    {
+        foreach (Camera camera in m_waitingCameras)
+            if (camera != null) camera.enabled = true;
+    }
+
     public void BeginGame()
     {
         if (m_started) return;
         m_started = true;
+        ShowPreview();
         foreach (EventSystem system in m_waitingEventSystems)
             if (system != null) system.enabled = true;
         for (int index = 0; index < m_gameplayRoots.Length; index++)

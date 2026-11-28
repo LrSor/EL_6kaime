@@ -30,6 +30,7 @@ public class SceneTransition : MonoBehaviour
     private StateMachine m_stateMachine;
     private RectTransform m_canvasRect;
     private RectTransform m_maskRect;
+    private RectMask2D m_titleMask;
     private RectTransform m_contentRect;
     private Scene m_titleScene;
     private Scene m_gameScene;
@@ -52,14 +53,8 @@ public class SceneTransition : MonoBehaviour
 
         m_canvasRect = (RectTransform)transform;
         GetComponent<Canvas>().sortingOrder = 100;
-        Canvas.ForceUpdateCanvases();
-        CreateTitleMask();
+        // Ａｗａｋｅではキャンバスの実寸が未確定のため、表示の初期化は行わない。
         if (m_startButton != null) m_startButton.interactable = false;
-
-        // 初期配置だけ右端へ合わせ、Ｓｔａｒｔが押されるまで動かさない。
-        m_image.anchorMin = m_image.anchorMax = new Vector2(m_canvasRect.pivot.x, 0.5f);
-        m_imageX = m_canvasRect.rect.xMax - m_image.rect.xMin;
-        UpdateDisplay();
     }
 
     private void CreateTitleMask()
@@ -70,6 +65,9 @@ public class SceneTransition : MonoBehaviour
 
         GameObject mask = new GameObject("TitleMask", typeof(RectTransform), typeof(RectMask2D));
         m_maskRect = (RectTransform)mask.transform;
+        m_titleMask = mask.GetComponent<RectMask2D>();
+        // 開始前は切り取らず、タイトル全体とボタンを必ず表示する。
+        m_titleMask.enabled = false;
         m_maskRect.SetParent(transform, false);
         m_maskRect.anchorMin = new Vector2(0f, 0f);
         m_maskRect.anchorMax = new Vector2(0f, 1f);
@@ -114,9 +112,25 @@ public class SceneTransition : MonoBehaviour
 
     public IEnumerator LoadGame()
     {
+        // ＣａｎｖａｓＳｃａｌｅｒなどの初期化と最初のレイアウト更新を待つ。
+        yield return null;
+        Canvas.ForceUpdateCanvases();
+        while (m_canvasRect.rect.width <= 0f || m_canvasRect.rect.height <= 0f)
+        {
+            yield return null;
+            Canvas.ForceUpdateCanvases();
+        }
+
+        // 開始前はタイトルの親やマスクを変更せず、画像だけを画面の右外へ置く。
+        m_image.anchorMin = m_image.anchorMax = new Vector2(1f, 0.5f);
+        Vector2 imagePosition = m_image.anchoredPosition;
+        imagePosition.x = -m_image.rect.xMin;
+        m_image.anchoredPosition = imagePosition;
+
         if (SceneManager.GetSceneByPath(m_gameScenePath).isLoaded)
         {
             Debug.LogError("遷移先はすでに開いています。タイトルだけを開いて再生してください。", this);
+            ReturnToTitle();
             yield break;
         }
 
@@ -124,7 +138,7 @@ public class SceneTransition : MonoBehaviour
         AsyncOperation loading = BeginLoad();
         if (loading == null)
         {
-            m_isPreloading = false;
+            ReturnToTitle();
             yield break;
         }
 
@@ -141,14 +155,11 @@ public class SceneTransition : MonoBehaviour
         m_gameScene = SceneManager.GetSceneByPath(m_gameScenePath);
         if (!m_gameScene.IsValid() || !m_gameScene.isLoaded)
         {
-            m_isPreloading = false;
-            foreach (Behaviour behaviour in m_titleBehaviours)
-                if (behaviour != null) behaviour.enabled = true;
+            ReturnToTitle();
             Debug.LogError("ゲームシーンを読み込めませんでした。", this);
             yield break;
         }
 
-        SuspendTitleBehaviour(m_titleCamera);
         foreach (GameObject root in m_gameScene.GetRootGameObjects())
         {
             foreach (EventSystem system in root.GetComponentsInChildren<EventSystem>(true))
@@ -159,10 +170,19 @@ public class SceneTransition : MonoBehaviour
             }
         }
 
-        // ゲーム側の最初の描画を待ち、タイトルの開始操作を受け付ける。
+        // 読み込み先の初期化が済んでから、自動で等速移動を開始する。
         yield return null;
         m_ready = true;
-        if (m_startButton != null) m_startButton.interactable = true;
+        BeginTransition();
+    }
+
+    // 読み込みに失敗してもタイトルのまま再操作できるようにする。
+    private void ReturnToTitle()
+    {
+        m_isPreloading = false;
+        foreach (Behaviour behaviour in m_titleBehaviours)
+            if (behaviour != null) behaviour.enabled = true;
+        m_titleBehaviours.Clear();
         m_stateMachine.ChangeState<TitleState>();
     }
 
@@ -196,10 +216,36 @@ public class SceneTransition : MonoBehaviour
         behaviour.enabled = false;
     }
 
-    // ボタンの連打では再開せず、読み込み完了後の待機中だけ受け付ける。
+    public void PrepareTitle()
+    {
+        m_ready = false;
+        if (m_startButton != null) m_startButton.interactable = true;
+    }
+
+    // 待機中の開始操作でだけ読み込む。読み込み中の連打は受け付けない。
     public void StartGame()
     {
-        if (!m_ready || !m_stateMachine.IsInState<TitleState>()) return;
+        if (!enabled || !m_stateMachine.enabled || !m_stateMachine.IsInState<TitleState>()) return;
+        if (m_startButton != null) m_startButton.interactable = false;
+        m_stateMachine.ChangeState<LoadState>();
+    }
+
+    private void BeginTransition()
+    {
+        Canvas.ForceUpdateCanvases();
+        // 読み込み完了後にマスクを作り、タイトルをその中へ移す。
+        CreateTitleMask();
+        m_image.anchorMin = m_image.anchorMax = new Vector2(m_canvasRect.pivot.x, 0.5f);
+        // 待機中に画面サイズが変わった場合も、現在の右端から始める。
+        ResetImagePosition();
+        Canvas.ForceUpdateCanvases();
+        m_titleMask.enabled = true;
+
+        // 背景を覆った後で描画を切り替え、先読み中の画面の切り替わりを防ぐ。
+        foreach (GameObject root in m_gameScene.GetRootGameObjects())
+            foreach (GameStartGate gate in root.GetComponentsInChildren<GameStartGate>(true))
+                gate.ShowPreview();
+        SuspendTitleBehaviour(m_titleCamera);
         if (m_startButton != null) m_startButton.interactable = false;
         m_stateMachine.ChangeState<ImageMoveState>();
     }
@@ -230,6 +276,12 @@ public class SceneTransition : MonoBehaviour
             m_ready = false;
             m_stateMachine.ChangeState<SceneChangeState>();
         }
+    }
+
+    private void ResetImagePosition()
+    {
+        m_imageX = m_canvasRect.rect.xMax - m_image.rect.xMin;
+        UpdateDisplay();
     }
 
     private void UpdateDisplay()

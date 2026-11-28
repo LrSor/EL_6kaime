@@ -1,4 +1,4 @@
-// ゲームを先読みして、読み込み完了後にタイトルの待機ステートへ進む。
+// 開始ボタンの操作でゲームを読み込み、完了したら画像の移動へ進む。
 public class LoadState : BaseState
 {
     public override void InitState()
