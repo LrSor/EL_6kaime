@@ -1,4 +1,6 @@
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.Events;
 
 // 先読み中は指定したゲーム処理を止め、画面の切り替え完了時に開始する。
@@ -11,11 +13,23 @@ public class GameStartGate : MonoBehaviour
     [SerializeField] private UnityEvent m_onStarted = new UnityEvent();
     private bool[] m_rootWasActive;
     private bool m_started;
+    private readonly List<EventSystem> m_waitingEventSystems = new();
 
     private void Awake()
     {
         m_rootWasActive = new bool[m_gameplayRoots.Length];
         if (!SceneTransition.IsPreloading) return;
+
+        // タイトルのボタンに入力を届けるため、ゲーム側の入力だけを待機させる。
+        foreach (GameObject sceneRoot in gameObject.scene.GetRootGameObjects())
+        {
+            foreach (EventSystem system in sceneRoot.GetComponentsInChildren<EventSystem>(true))
+            {
+                if (!system.enabled) continue;
+                m_waitingEventSystems.Add(system);
+                system.enabled = false;
+            }
+        }
 
         for (int index = 0; index < m_gameplayRoots.Length; index++)
         {
@@ -41,6 +55,8 @@ public class GameStartGate : MonoBehaviour
     {
         if (m_started) return;
         m_started = true;
+        foreach (EventSystem system in m_waitingEventSystems)
+            if (system != null) system.enabled = true;
         for (int index = 0; index < m_gameplayRoots.Length; index++)
         {
             if (m_gameplayRoots[index] != null && m_rootWasActive[index])

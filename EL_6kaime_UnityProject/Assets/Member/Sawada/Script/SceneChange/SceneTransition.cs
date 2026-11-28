@@ -3,7 +3,6 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 #if UNITY_EDITOR
@@ -21,8 +20,9 @@ public class SceneTransition : MonoBehaviour
     [Header("表示")]
     [SerializeField] private RectTransform m_image;
     [SerializeField] private Camera m_titleCamera;
-    [Header("操作")]
-    [Tooltip("キャンバス座標での１秒あたりの移動量")]
+    [SerializeField] private Button m_startButton;
+    [Header("移動速度")]
+    [Tooltip("１秒あたりに左へ動く距離。加速・減速なしの等速移動です。")]
     [Min(1f)] [SerializeField] private float m_moveSpeed = 900f;
 
     private static bool m_isPreloading;
@@ -54,9 +54,10 @@ public class SceneTransition : MonoBehaviour
         GetComponent<Canvas>().sortingOrder = 100;
         Canvas.ForceUpdateCanvases();
         CreateTitleMask();
+        if (m_startButton != null) m_startButton.interactable = false;
 
-        // 初期配置だけ右端へ合わせ、移動自体はキー入力で行う。
-        m_image.anchorMin = m_image.anchorMax = new Vector2(0.5f, 0.5f);
+        // 初期配置だけ右端へ合わせ、Ｓｔａｒｔが押されるまで動かさない。
+        m_image.anchorMin = m_image.anchorMax = new Vector2(m_canvasRect.pivot.x, 0.5f);
         m_imageX = m_canvasRect.rect.xMax - m_image.rect.xMin;
         UpdateDisplay();
     }
@@ -127,11 +128,9 @@ public class SceneTransition : MonoBehaviour
             yield break;
         }
 
-        // 読み込み先とイベントシステムや音声リスナーが重複しないようにする。
+        // 音声リスナーと照明の重複を防ぐ。タイトルのボタン操作は継続する。
         foreach (GameObject root in m_titleScene.GetRootGameObjects())
         {
-            foreach (EventSystem system in root.GetComponentsInChildren<EventSystem>(true))
-                SuspendTitleBehaviour(system);
             foreach (AudioListener listener in root.GetComponentsInChildren<AudioListener>(true))
                 SuspendTitleBehaviour(listener);
             foreach (Light light in root.GetComponentsInChildren<Light>(true))
@@ -160,10 +159,11 @@ public class SceneTransition : MonoBehaviour
             }
         }
 
-        // ゲーム側の最初の描画を待ってから操作を受け付ける。
+        // ゲーム側の最初の描画を待ち、タイトルの開始操作を受け付ける。
         yield return null;
         m_ready = true;
-        m_stateMachine.ChangeState<ImageMoveState>();
+        if (m_startButton != null) m_startButton.interactable = true;
+        m_stateMachine.ChangeState<TitleState>();
     }
 
     private AsyncOperation BeginLoad()
@@ -196,22 +196,36 @@ public class SceneTransition : MonoBehaviour
         behaviour.enabled = false;
     }
 
+    // ボタンの連打では再開せず、読み込み完了後の待機中だけ受け付ける。
+    public void StartGame()
+    {
+        if (!m_ready || !m_stateMachine.IsInState<TitleState>()) return;
+        if (m_startButton != null) m_startButton.interactable = false;
+        m_stateMachine.ChangeState<ImageMoveState>();
+    }
+
+    public void QuitGame()
+    {
+#if UNITY_EDITOR
+        // エディター本体は閉じず、再生だけを終了する。
+        EditorApplication.isPlaying = false;
+#else
+        Application.Quit();
+#endif
+    }
+
     public void MoveImage()
     {
         if (!m_ready) return;
-        Keyboard keyboard = Keyboard.current;
-        float direction = keyboard == null ? 0f :
-            (keyboard.rightArrowKey.isPressed ? 1f : 0f) -
-            (keyboard.leftArrowKey.isPressed ? 1f : 0f);
-
         float leftLimit = m_canvasRect.rect.xMin - m_image.rect.xMax;
-        float rightLimit = m_canvasRect.rect.xMax - m_image.rect.xMin;
-        m_imageX = Mathf.Clamp(m_imageX + direction * m_moveSpeed * Time.unscaledDeltaTime,
-            leftLimit, rightLimit);
+
+        // 毎フレーム「速度×経過時間」だけ進め、到達時にだけ止める。
+        m_imageX = Mathf.MoveTowards(m_imageX, leftLimit,
+            Mathf.Max(1f, m_moveSpeed) * Time.unscaledDeltaTime);
         UpdateDisplay();
 
-        // 画像の右端まで左側へ抜けたときだけ確定する。右側の画面外では確定しない。
-        if (direction < 0f && m_imageX <= leftLimit)
+        // 画像の右端まで画面の左側へ抜けてから、ゲームへの切り替えを確定する。
+        if (m_imageX <= leftLimit)
         {
             m_ready = false;
             m_stateMachine.ChangeState<SceneChangeState>();
@@ -235,6 +249,11 @@ public class SceneTransition : MonoBehaviour
             Debug.LogError("ゲームシーンをアクティブにできませんでした。", this);
             yield break;
         }
+
+        // ゲーム側の入力を有効にする直前に、タイトル側の入力を止める。
+        foreach (GameObject root in m_titleScene.GetRootGameObjects())
+            foreach (EventSystem system in root.GetComponentsInChildren<EventSystem>(true))
+                system.enabled = false;
 
         m_isPreloading = false;
         foreach (EventSystem system in m_gameEventSystems)

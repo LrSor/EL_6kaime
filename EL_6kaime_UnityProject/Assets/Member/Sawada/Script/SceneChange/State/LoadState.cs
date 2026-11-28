@@ -1,4 +1,4 @@
-// ゲームの読み込みが終わるまでは矢印キーを受け付けない。
+// ゲームを先読みして、読み込み完了後にタイトルの待機ステートへ進む。
 public class LoadState : BaseState
 {
     public override void InitState()
