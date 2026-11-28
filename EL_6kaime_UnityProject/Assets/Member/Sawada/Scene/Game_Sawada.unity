@@ -1633,6 +1633,7 @@ GameObject:
   - component: {fileID: 1885223134}
   - component: {fileID: 1885223136}
   - component: {fileID: 1885223135}
+  - component: {fileID: 2000000040}
   m_Layer: 5
   m_Name: ColorPage
   m_TagString: Untagged
@@ -2051,6 +2052,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ce7feee5a36b489789172d6f7e6bca6a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIPlayState
+--- !u!114 &2000000040
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1885223133}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 668601ff24094602923a71be71f75e70, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ColorHover
+  m_order: {fileID: 405025657}
+  m_orderColor: {fileID: 459112458}
+  m_pointerOffset: {x: 0, y: 24}
+  m_keepOnScreen: 1
+  m_screenMargin: 4
+  m_alphaThreshold: 0.01
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
