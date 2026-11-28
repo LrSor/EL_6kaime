@@ -38,6 +38,8 @@ public class UIAnimationData
 {
     public string m_id;
     public RectTransform m_target;
+    [Tooltip("初期位置を基準に、この対象と同じ画面上のＸ移動だけを行う対象")]
+    public List<RectTransform> m_followXTargets = new List<RectTransform>();
     [Tooltip("画面位置を合わせる対象内の矩形。未指定なら対象自身の中心")]
     public RectTransform m_positionReference;
     public UITestKey m_testKey = UITestKey.None;
@@ -89,7 +91,11 @@ public class UIAnimation : MonoBehaviour
         m_stateMachine = GetComponent<StateMachine>();
         // 元の配置を記録するだけで、表示や位置は変更しない。
         foreach (UIAnimationData data in m_animations)
-            if (data != null && data.m_target != null) RememberInitialPose(data.m_target);
+        {
+            if (data == null || data.m_target == null) continue;
+            RememberInitialPose(data.m_target);
+            RememberFollowers(data);
+        }
     }
 
     private void Update()
@@ -140,11 +146,13 @@ public class UIAnimation : MonoBehaviour
 
         Canvas.ForceUpdateCanvases();
         RememberInitialPose(data.m_target);
+        RememberFollowers(data);
         // 同じ対象だけを置き換え、別の対象の再生は継続する。
         m_playbacks.Remove(data.m_target);
         if (data.m_resetOnPlay) RestoreInitialPose(data.m_target);
         if (data.m_useStartPose && data.m_startPose != null)
             ApplyPose(data.m_target, GetDestination(data, data.m_startPose));
+        UpdateFollowers(data);
         m_playbacks[data.m_target] = new Playback { m_data = data, m_target = data.m_target };
         m_stateMachine.ChangeState<UIPlayState>();
     }
@@ -217,6 +225,7 @@ public class UIAnimation : MonoBehaviour
                 m_alpha = Mathf.LerpUnclamped(playback.m_from.m_alpha, playback.m_to.m_alpha, weight)
             };
             ApplyPose(data.m_target, progress >= 1f ? playback.m_to : pose);
+            UpdateFollowers(data);
             if (progress < 1f) return;
             playback.m_time -= delay + duration;
             playback.m_stepIndex++;
@@ -224,6 +233,52 @@ public class UIAnimation : MonoBehaviour
         }
         m_playbacks.Remove(data.m_target);
         data.m_onCompleted?.Invoke();
+    }
+
+    private void RememberFollowers(UIAnimationData data)
+    {
+        if (data.m_followXTargets == null) return;
+        foreach (RectTransform follower in data.m_followXTargets)
+            if (follower != null && follower != data.m_target) RememberInitialPose(follower);
+    }
+
+    private void UpdateFollowers(UIAnimationData data)
+    {
+        if (data.m_followXTargets == null || data.m_followXTargets.Count == 0) return;
+        RectTransform source = data.m_target;
+        Vector2 current = RectTransformUtility.WorldToScreenPoint(GetCanvasCamera(source), source.position);
+        Vector2 baseline = GetInitialScreenPosition(source);
+        float deltaX = current.x - baseline.x;
+        foreach (RectTransform follower in data.m_followXTargets)
+        {
+            if (follower == null || follower == source || follower.IsChildOf(source)) continue;
+            RectTransform parent = follower.parent as RectTransform;
+            if (parent == null) continue;
+            Vector2 position = GetInitialScreenPosition(follower);
+            position.x += deltaX;
+            if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(parent, position,
+                GetCanvasCamera(follower), out Vector2 localPoint)) continue;
+            // Ｙ位置・倍率・透明度は追従先自身の設定を維持する。
+            Vector3 localPosition = follower.localPosition;
+            localPosition.x = localPoint.x;
+            follower.localPosition = localPosition;
+        }
+    }
+
+    private Vector2 GetInitialScreenPosition(RectTransform target)
+    {
+        Vector3 local = target.localPosition;
+        Vector2 difference = m_initialPoses[target].m_position - target.anchoredPosition;
+        local.x += difference.x;
+        local.y += difference.y;
+        return RectTransformUtility.WorldToScreenPoint(GetCanvasCamera(target), target.parent.TransformPoint(local));
+    }
+
+    private Camera GetCanvasCamera(RectTransform target)
+    {
+        Canvas canvas = target.GetComponentInParent<Canvas>();
+        return canvas == null || canvas.rootCanvas.renderMode == RenderMode.ScreenSpaceOverlay
+            ? null : canvas.rootCanvas.worldCamera;
     }
 
     private Pose ReadPose(RectTransform target)

@@ -8,6 +8,12 @@ using UnityEngine.SceneManagement;
 public class LiquidEffect : MonoBehaviour
 {
     [SerializeField] private RectTransform m_effectRoot;
+    [Header("液体の表示")]
+    [SerializeField] private Color m_liquidColor = Color.red;
+    [Tooltip("他のキャンバスより大きい値で手前に表示します。")]
+    [SerializeField] private int m_sortingOrder = 100;
+    private RectTransform m_overlayRoot;
+    private Canvas m_overlayCanvas;
     [Header("テスト操作")]
     [SerializeField] private bool m_enableTestKey = true;
     [Header("発生位置")]
@@ -42,7 +48,7 @@ public class LiquidEffect : MonoBehaviour
         Keyboard keyboard = Keyboard.current;
         if (m_enableTestKey && keyboard != null && gameObject.scene == SceneManager.GetActiveScene() &&
             (keyboard.digit0Key.wasPressedThisFrame || keyboard.numpad0Key.wasPressedThisFrame))
-            PlayRed();
+            Play();
 
         float deltaTime = m_useUnscaledTime ? Time.unscaledDeltaTime : Time.deltaTime;
         for (int index = m_drops.Count - 1; index >= 0; index--)
@@ -74,12 +80,16 @@ public class LiquidEffect : MonoBehaviour
         }
     }
 
+    // キー操作と引数なしの再生には、指定された液体色を使用する。
+    public void SetColor(Color color) => m_liquidColor = color;
+    public void Play() => Play(m_liquidColor);
     public void PlayRed() => Play(Color.red);
 
     // 連続で呼ばれても既存の液体は止めず、新しい液体を追加する。
     public void Play(Color color)
     {
         if (!isActiveAndEnabled || m_effectRoot == null) return;
+        EnsureOverlay();
         Canvas.ForceUpdateCanvases();
         float width = m_effectRoot.rect.width;
         float height = m_effectRoot.rect.height;
@@ -99,7 +109,7 @@ public class LiquidEffect : MonoBehaviour
             GameObject liquid = new GameObject("LiquidDrop", typeof(RectTransform), typeof(LiquidDropGraphic));
             liquid.layer = m_effectRoot.gameObject.layer;
             RectTransform rect = (RectTransform)liquid.transform;
-            rect.SetParent(m_effectRoot, false);
+            rect.SetParent(m_overlayRoot, false);
             rect.anchorMin = rect.anchorMax = new Vector2(0f, 1f);
             rect.pivot = new Vector2(0.5f, 1f);
             rect.anchoredPosition = new Vector2(x, y);
@@ -110,6 +120,32 @@ public class LiquidEffect : MonoBehaviour
             m_drops.Add(new Drop { m_rect = rect, m_graphic = graphic, m_color = color,
                 m_startY = y, m_width = dropWidth, m_speed = speed, m_fadeDistance = Mathf.Max(0f, height + y) });
         }
+    }
+
+    private void EnsureOverlay()
+    {
+        if (m_overlayRoot == null)
+        {
+            // 液体だけを独立した描画順にし、他のキャンバスの手前へ表示する。
+            GameObject overlay = new GameObject("LiquidCanvas", typeof(RectTransform), typeof(Canvas));
+            overlay.layer = m_effectRoot.gameObject.layer;
+            m_overlayRoot = (RectTransform)overlay.transform;
+            m_overlayRoot.SetParent(m_effectRoot, false);
+            m_overlayRoot.anchorMin = Vector2.zero;
+            m_overlayRoot.anchorMax = Vector2.one;
+            m_overlayRoot.sizeDelta = Vector2.zero;
+            m_overlayRoot.anchoredPosition = Vector2.zero;
+            m_overlayCanvas = overlay.GetComponent<Canvas>();
+        }
+        Canvas sourceCanvas = m_effectRoot.GetComponentInParent<Canvas>();
+        if (sourceCanvas != null) m_overlayCanvas.sortingLayerID = sourceCanvas.rootCanvas.sortingLayerID;
+        m_overlayCanvas.overrideSorting = true;
+        m_overlayCanvas.sortingOrder = m_sortingOrder;
+    }
+
+    private void OnDestroy()
+    {
+        if (m_overlayRoot != null) Destroy(m_overlayRoot.gameObject);
     }
 
     private float RandomPositive(Vector2 range) =>

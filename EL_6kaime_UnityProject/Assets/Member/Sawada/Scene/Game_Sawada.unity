@@ -2608,6 +2608,8 @@ MonoBehaviour:
   m_animations:
   - m_id: PalletEnter
     m_target: {fileID: 134531238}
+    m_followXTargets:
+    - {fileID: 1619294821}
     m_positionReference: {fileID: 0}
     m_testKey: 1
     m_resetOnPlay: 1
@@ -2850,6 +2852,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LiquidEffect
   m_effectRoot: {fileID: 420320542}
+  m_liquidColor: {r: 1, g: 0, b: 0, a: 1}
+  m_sortingOrder: 100
   m_enableTestKey: 1
   m_horizontalRange: {x: 0.05, y: 0.95}
   m_topRange: 60
