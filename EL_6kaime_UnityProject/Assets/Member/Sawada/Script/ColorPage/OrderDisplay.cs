@@ -5,7 +5,12 @@ using UnityEngine.UI;
 [DisallowMultipleComponent]
 public class OrderDisplay : MonoBehaviour
 {
+    [SerializeField] private GameDisplay _gameDisplay;
+    [SerializeField] private PaintMixer _paintMixer;
+
     [SerializeField] private Image m_orderColor;
+
+    [SerializeField] private Color[] _colors;
 
     public void SetColor(Color color)
     {
@@ -16,4 +21,22 @@ public class OrderDisplay : MonoBehaviour
         }
         m_orderColor.color = color;
     }
+
+    public void SetColor(int index)
+    {
+        // 
+        m_orderColor.color = _colors[index];
+    }
+
+    private void Update()
+    {
+        Color currentColor = _paintMixer.CurrentColor;
+        Color seikaiColor = m_orderColor.color;
+
+        float per = SingleColorAccuracyCalculator.CalculateAccuracy(seikaiColor, currentColor);
+
+        _gameDisplay.SetSaido(per);
+    }
+
+
 }

@@ -45,6 +45,8 @@ public class ResultManager : MonoBehaviour
     [SerializeField]
     private AudioSource ResultText ;
 
+    [SerializeField] private FadeController _fadeControler;
+
     #endregion
 
     #region Runtime変数
@@ -96,6 +98,7 @@ public class ResultManager : MonoBehaviour
 
     private void Start()
     {
+        _fadeControler.FadeIn();
         ChangePhase(ResultPhase.In);
     }
 
@@ -307,11 +310,12 @@ public class ResultManager : MonoBehaviour
         if (isChanged) return;
 
         resultColorData.ResetMaterialColors();
-        resultColorData.ResetIllustrationNumber();
+        //resultColorData.ResetIllustrationNumber();
 
         isChanged = true;
 
         Debug.Log("シーンチェンジ!");
+        _fadeControler.FadeOutWithChangeScene();
     }
 
     #endregion

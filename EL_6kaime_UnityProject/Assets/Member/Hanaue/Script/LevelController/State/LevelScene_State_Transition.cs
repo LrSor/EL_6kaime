@@ -10,7 +10,7 @@ public class LevelScene_State_Transition : LevelScene_State_Base
     {
         _isCompleted = false;
 
-        _sceneController.FadeController.FadeOut();
+        _sceneController.FadeController.FadeOutWithChangeScene();
     }
 
     public override void Update(float dt)

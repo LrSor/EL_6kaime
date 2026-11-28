@@ -41,6 +41,11 @@ public class LevelScene_TurnController : MonoBehaviour
     [Header("Complete Events")]
     [SerializeField] private UnityEvent _onAllTurnsEnd = new UnityEvent();
 
+    // timer
+    [Header("GameDisplay（手動参照）")]
+    [SerializeField] private GameDisplay _display;
+    [SerializeField] private OrderDisplay _orderDisplay;
+
     private TurnPhase _currentPhase = TurnPhase.Idle;
 
     private int _currentTurnCount;
@@ -103,6 +108,8 @@ public class LevelScene_TurnController : MonoBehaviour
         _currentPhase = TurnPhase.Active;
         _remainingTime = _turnDuration;
 
+        _orderDisplay.SetColor(_currentTurnCount -1);
+
         Debug.Log("[LevelScene] Turn Start : " + _currentTurnCount);
 
         _onTurnStart.Invoke(_currentTurnCount);
@@ -112,6 +119,7 @@ public class LevelScene_TurnController : MonoBehaviour
     private void UpdateTurn(float dt)
     {
         _remainingTime = Mathf.Max(0.0f, _remainingTime - dt);
+        _display.SetTime(_remainingTime); // 時間表示
 
         _onTimeChanged.Invoke(_remainingTime);
 

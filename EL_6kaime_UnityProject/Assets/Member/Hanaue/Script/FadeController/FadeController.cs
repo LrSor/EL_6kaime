@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
 public class FadeController : MonoBehaviour
 {
@@ -12,6 +13,9 @@ public class FadeController : MonoBehaviour
 
     private Coroutine _fadeCoroutine;
     private bool _isFading;
+
+    [SerializeField] private string _nextSceneName;
+
 
     public bool IsFading => _isFading;
 
@@ -91,5 +95,61 @@ public class FadeController : MonoBehaviour
 
         _fadeImage.color = color;
         _fadeImage.raycastTarget = color.a > 0.0f;
+    }
+
+    public void FadeOutWithChangeScene()
+    {
+        StartFade(1.0f, _fadeOutDuration, true);
+    }
+    private void StartFade(float targetAlpha, float duration, bool changeScene = false)
+    {
+        if (_fadeCoroutine != null)
+        {
+            StopCoroutine(_fadeCoroutine);
+            _fadeCoroutine = null;
+        }
+
+        if (duration <= 0.0f)
+        {
+            SetAlpha(targetAlpha);
+            _isFading = false;
+
+            if (changeScene)
+            {
+                SceneManager.LoadScene(_nextSceneName);
+            }
+
+            return;
+        }
+
+        _isFading = true;
+        _fadeCoroutine = StartCoroutine(FadeRoutine(targetAlpha, duration, changeScene));
+    }
+    private IEnumerator FadeRoutine(float targetAlpha, float duration, bool changeScene)
+    {
+        float startAlpha = _fadeImage.color.a;
+        float elapsedTime = 0.0f;
+
+        while (elapsedTime < duration)
+        {
+            elapsedTime += Time.unscaledDeltaTime;
+
+            float t = Mathf.Clamp01(elapsedTime / duration);
+            float alpha = Mathf.Lerp(startAlpha, targetAlpha, t);
+
+            SetAlpha(alpha);
+
+            yield return null;
+        }
+
+        SetAlpha(targetAlpha);
+
+        _isFading = false;
+        _fadeCoroutine = null;
+
+        if (changeScene)
+        {
+            SceneManager.LoadScene(_nextSceneName);
+        }
     }
 }
