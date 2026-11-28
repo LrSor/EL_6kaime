@@ -2794,7 +2794,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1885223133}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 668601ff24094602923a71be71f75e70, type: 3}
   m_Name: 
@@ -2818,11 +2818,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameDisplay
   m_timeText: {fileID: 577691912}
-  m_timeFormat: '00.00'
+  m_timeFormat: 00.00
   m_timeSuffix: s
   m_saidoText: {fileID: 1059370711}
-  m_saidoFormat: '0.##'
+  m_saidoFormat: 0.##
   m_saidoSuffix: '%'
+--- !u!114 &2000000060
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 758725630}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f56015cb22b1404d916f4cb5c7fdb5da, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OrderDisplay
+  m_orderColor: {fileID: 210333308}
 --- !u!1 &2009723875
 GameObject:
   m_ObjectHideFlags: 0
@@ -2899,19 +2912,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2009723875}
   m_CullTransparentMesh: 1
---- !u!114 &2000000060
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 758725630}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f56015cb22b1404d916f4cb5c7fdb5da, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::OrderDisplay
-  m_orderColor: {fileID: 210333308}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
