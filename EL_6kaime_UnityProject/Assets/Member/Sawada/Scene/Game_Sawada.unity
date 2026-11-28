@@ -1068,6 +1068,7 @@ GameObject:
   - component: {fileID: 420320541}
   - component: {fileID: 420320540}
   - component: {fileID: 420320539}
+  - component: {fileID: 2000000070}
   m_Layer: 5
   m_Name: Game_Canvas
   m_TagString: Untagged
@@ -2603,10 +2604,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIAnimation
   m_enableTestKeys: 1
-  m_resetKey: 0
+  m_resetKey: 9
   m_animations:
   - m_id: PalletEnter
     m_target: {fileID: 134531238}
+    m_followXTargets:
+    - {fileID: 1619294821}
     m_positionReference: {fileID: 0}
     m_testKey: 1
     m_resetOnPlay: 1
@@ -2836,6 +2839,31 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OrderDisplay
   m_orderColor: {fileID: 210333308}
+--- !u!114 &2000000070
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 420320538}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 20666d60719f457694a619d7b67570d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LiquidEffect
+  m_effectRoot: {fileID: 420320542}
+  m_liquidColor: {r: 1, g: 0, b: 0, a: 1}
+  m_sortingOrder: 100
+  m_enableTestKey: 1
+  m_horizontalRange: {x: 0.05, y: 0.95}
+  m_topRange: 60
+  m_sidePadding: 24
+  m_dropsPerPlay: 1
+  m_widthRange: {x: 18, y: 34}
+  m_speedRange: {x: 240, y: 400}
+  m_trailLength: 180
+  m_fadeDuration: 0.5
+  m_useUnscaledTime: 1
 --- !u!1 &2009723875
 GameObject:
   m_ObjectHideFlags: 0
