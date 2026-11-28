@@ -31,6 +31,12 @@ namespace Ashikaga.Title
         [SerializeField] private int bgmFrameIndex = 4;
         [SerializeField] private AudioSource bgmSource;
 
+        [Tooltip("曲のどこから再生するか（秒）。BGM_Title は頭に約0.8秒の無音があるので飛ばしている。")]
+        [Min(0f)] [SerializeField] private float bgmClipStartTime = 0.8f;
+
+        [Tooltip("指定コマに対して BGM を鳴らすタイミングのずれ（秒）。マイナスでコマより早く鳴る。")]
+        [SerializeField] private float bgmTimingOffset = 0f;
+
         [Header("演出終了後に表示するもの")]
         [SerializeField] private GameObject buttonsRoot;
 
@@ -47,19 +53,32 @@ namespace Ashikaga.Title
                 yield break;
             }
 
+            if (bgmSource != null && bgmFrameIndex >= 0 && bgmFrameIndex < frames.Length)
+            {
+                float bgmDelay = bgmTimingOffset;
+                for (int i = 0; i < bgmFrameIndex; i++) bgmDelay += frames[i].duration;
+                StartCoroutine(PlayBgmAfter(Mathf.Max(0f, bgmDelay)));
+            }
+
             for (int i = 0; i < frames.Length; i++)
             {
                 background.sprite = frames[i].sprite;
-
-                if (i == bgmFrameIndex && bgmSource != null)
-                {
-                    bgmSource.Play();
-                }
-
                 yield return new WaitForSeconds(frames[i].duration);
             }
 
             if (buttonsRoot != null) buttonsRoot.SetActive(true);
+        }
+
+        private IEnumerator PlayBgmAfter(float delay)
+        {
+            if (delay > 0f) yield return new WaitForSeconds(delay);
+
+            bgmSource.Play();
+            AudioClip clip = bgmSource.clip;
+            if (clip != null && bgmClipStartTime > 0f)
+            {
+                bgmSource.time = Mathf.Min(bgmClipStartTime, clip.length - 0.01f);
+            }
         }
     }
 }
