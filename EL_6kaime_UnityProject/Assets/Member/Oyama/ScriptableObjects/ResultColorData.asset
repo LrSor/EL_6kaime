@@ -12,5 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e65a9a63657dc941b9db769b0849892, type: 3}
   m_Name: ResultColorData
   m_EditorClassIdentifier: Assembly-CSharp::ResultColorData
-  illustrationNumber: -1
-  materialColors: []
+  illustrationNumber: 0
+  materialColors:
+  - {r: 1, g: 0, b: 0, a: 1}
+  - {r: 1, g: 0.85566974, b: 0, a: 1}
+  - {r: 0, g: 0.7643218, b: 1, a: 1}
+  - {r: 1, g: 1, b: 1, a: 1}
+  - {r: 0.6981132, g: 0.1822119, b: 0.6708349, a: 1}
