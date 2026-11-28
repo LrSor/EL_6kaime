@@ -1312,6 +1312,238 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SaucerColor
   m_saucerImage: {fileID: 297310188}
+--- !u!1 &2000000030
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2000000031}
+  - component: {fileID: 2000000032}
+  - component: {fileID: 2000000033}
+  - component: {fileID: 2000000034}
+  - component: {fileID: 2000000035}
+  m_Layer: 0
+  m_Name: UIAnimation
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2000000031
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2000000030}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2000000032
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2000000030}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c6e247466174af0becffe9ead0ee71e, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::UIAnimation
+  m_enableTestKeys: 1
+  m_resetKey: 0
+  m_animations:
+  - m_id: PalletEnter
+    m_target: {fileID: 134531238}
+    m_positionReference: {fileID: 0}
+    m_testKey: 1
+    m_resetOnPlay: 1
+    m_useStartPose: 1
+    m_startPose:
+      m_move: 1
+      m_positionMode: 2
+      m_position: {x: 0, y: 0}
+      m_outsideMargin: 32
+      m_scale: 1
+      m_scaleMultiplier: {x: 1, y: 1, z: 1}
+      m_fade: 0
+      m_alpha: 1
+    m_steps:
+    - m_delay: 0
+      m_duration: 0.65
+      m_curve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      m_pose:
+        m_move: 1
+        m_positionMode: 0
+        m_position: {x: 0, y: 0}
+        m_outsideMargin: 32
+        m_scale: 1
+        m_scaleMultiplier: {x: 1, y: 1, z: 1}
+        m_fade: 0
+        m_alpha: 1
+    m_onCompleted:
+      m_PersistentCalls:
+        m_Calls: []
+  - m_id: PageIntro
+    m_target: {fileID: 631980409}
+    m_positionReference: {fileID: 418042662}
+    m_testKey: 2
+    m_resetOnPlay: 1
+    m_useStartPose: 1
+    m_startPose:
+      m_move: 1
+      m_positionMode: 1
+      m_position: {x: 0.5, y: 0.5}
+      m_outsideMargin: 32
+      m_scale: 1
+      m_scaleMultiplier: {x: 1.4, y: 1.4, z: 1}
+      m_fade: 0
+      m_alpha: 1
+    m_steps:
+    - m_delay: 0
+      m_duration: 0.35
+      m_curve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      m_pose:
+        m_move: 1
+        m_positionMode: 1
+        m_position: {x: 0.5, y: 0.5}
+        m_outsideMargin: 32
+        m_scale: 1
+        m_scaleMultiplier: {x: 2.2, y: 2.2, z: 1}
+        m_fade: 0
+        m_alpha: 1
+    - m_delay: 0.5
+      m_duration: 0.8
+      m_curve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      m_pose:
+        m_move: 1
+        m_positionMode: 1
+        m_position: {x: 0.28, y: 0.5}
+        m_outsideMargin: 32
+        m_scale: 1
+        m_scaleMultiplier: {x: 1, y: 1, z: 1}
+        m_fade: 0
+        m_alpha: 1
+    m_onCompleted:
+      m_PersistentCalls:
+        m_Calls: []
+--- !u!114 &2000000033
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2000000030}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba5ac13805d84a67965b2d2931e73b2e, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::StateMachine
+  m_stateMachineName: UIAnimation
+  m_initialState: UIIdleState
+  m_currentState: {fileID: 0}
+--- !u!114 &2000000034
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2000000030}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 271aadaf5560489e8b60f22af81bc726, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::UIIdleState
+--- !u!114 &2000000035
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2000000030}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce7feee5a36b489789172d6f7e6bca6a, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::UIPlayState
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -1322,3 +1554,4 @@ SceneRoots:
   - {fileID: 254596058}
   - {fileID: 639221764}
   - {fileID: 1929735601}
+  - {fileID: 2000000031}
