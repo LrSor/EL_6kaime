@@ -24,6 +24,9 @@ public class ResultColorData : ScriptableObject
 
     #region 公開プロパティ
 
+    public int IllustrationNumber => illustrationNumber;
+
+    public List<Color> MaterialColors => materialColors;
 
     /// <summary>
     /// 選択したイラストの番号をセットする
@@ -37,7 +40,7 @@ public class ResultColorData : ScriptableObject
     /// <summary>
     /// 選択したイラストデータをResetする
     /// </summary>
-    public void SetIllustrationNumber()
+    public void ResetIllustrationNumber()
     {
         illustrationNumber = -1;
     }
