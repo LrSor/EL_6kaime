@@ -42,6 +42,9 @@ public class ResultManager : MonoBehaviour
     [SerializeField]
     private List<GameObject> ResultImages = new List<GameObject>();
 
+    [SerializeField]
+    private AudioSource ResultText ;
+
     #endregion
 
     #region Runtime•Ï”
@@ -220,7 +223,9 @@ public class ResultManager : MonoBehaviour
             SceneChangeRoot.SetActive(true);
         }
 
-        if(finalAccuracy >= 80.0f)
+        ResultText.Play();
+
+        if (finalAccuracy >= 80.0f)
         {
             ResultImages[0].SetActive(true);
         }
